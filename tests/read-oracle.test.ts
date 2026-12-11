@@ -494,7 +494,7 @@ const READ_CASES: ReadCase[] = [
   },
   {
     name: "detect_recurring",
-    args: () => ({ min_occurrences: 1 }),
+    args: () => ({ year: 2026, month: 6, min_occurrences: 1 }),
     oracle: (result, ctx) => expect(result).toContainEqual(expect.objectContaining({ description: get(ctx, "SELECT description FROM journals WHERE id = ?", ctx.tx.pay).description, amount_cents: 100000 }))
   },
   {

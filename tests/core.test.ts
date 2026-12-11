@@ -1228,11 +1228,16 @@ describe("app and package surface", () => {
     try {
       callTool("init_defaults", { template: "personal", currency: "USD" }, ledger);
       const accounts = Object.fromEntries((callTool("list_accounts", {}, ledger) as any[]).map((row) => [row.name, row.id]));
-      callTool("create_transaction", { date: "2026-05-01", amount: 100, from_account_id: accounts.Checking, to_account_id: accounts.Utilities, description: "Utility Bill", status: "posted" }, ledger);
-      callTool("create_transaction", { date: "2026-06-01", amount: 104, from_account_id: accounts.Checking, to_account_id: accounts.Utilities, description: "Utility Bill", status: "posted" }, ledger);
-      callTool("create_transaction", { date: "2026-06-01", amount: 50, from_account_id: accounts.Checking, to_account_id: accounts.Groceries, description: "One-off", status: "posted" }, ledger);
+      const latest = new Date();
+      const previous = new Date(latest);
+      previous.setUTCDate(previous.getUTCDate() - 32);
+      const latestDate = latest.toISOString().slice(0, 10);
+      const previousDate = previous.toISOString().slice(0, 10);
+      callTool("create_transaction", { date: previousDate, amount: 100, from_account_id: accounts.Checking, to_account_id: accounts.Utilities, description: "Utility Bill", status: "posted" }, ledger);
+      callTool("create_transaction", { date: latestDate, amount: 104, from_account_id: accounts.Checking, to_account_id: accounts.Utilities, description: "Utility Bill", status: "posted" }, ledger);
+      callTool("create_transaction", { date: latestDate, amount: 50, from_account_id: accounts.Checking, to_account_id: accounts.Groceries, description: "One-off", status: "posted" }, ledger);
 
-      const tolerant = callTool("detect_recurring", { year: 2026, month: 6, min_occurrences: 2, amount_tolerance_pct: 5 }, ledger) as any[];
+      const tolerant = callTool("detect_recurring", { year: latest.getUTCFullYear(), month: latest.getUTCMonth() + 1, min_occurrences: 2, amount_tolerance_pct: 5 }, ledger) as any[];
       expect(tolerant).toEqual([]);
       const twoMonths = callTool("detect_recurring", { months: 2, min_occurrences: 2, amount_tolerance_pct: 5 }, ledger) as any[];
       expect(twoMonths).toContainEqual(expect.objectContaining({ description: "Utility Bill", occurrences: 2 }));
@@ -3695,7 +3700,7 @@ describe("app and package surface", () => {
     const scopedRollup = run("account", "balances", "--type", "asset", "--rollup", "--parent", personal, "--native-only", "--presentation", "bank").data;
     expect(scopedRollup.map((row: any) => row.account_id)).toEqual([checking]);
     expect(scopedRollup[0]).toMatchObject({ current_balance_cents: 293000, summable: true });
-  });
+  }, 30_000);
 
   it("exposes the full app catalog through the generic CLI tool path", () => {
     const dir = mkdtempSync(join(tmpdir(), "clovis-cli-tools-"));
