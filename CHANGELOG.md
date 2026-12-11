@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 1.3.1 - 2026-12-11
+
+- Update minimum runtime dependencies (`@modelcontextprotocol/sdk` to `^1.32.2`,
+  `commander` to `^15.1.0`, and `zod` to `^4.6.7`) and refresh lockfile
+  transitive dependencies to clear security advisories.
+- Update development and CI tooling (`@types/node` `26.6.12`, `vitest`
+  `^4.1.12`, `actions/setup-node` `v7`).
+- Fix time-sensitive `detect_recurring` tests and give the built CLI flow test
+  an explicit timeout.
+
 ## 1.3.0 - 2026-06-26
 
 - Add the read-only `query_effects` CLI/MCP tool for effect-line ledger reads,
