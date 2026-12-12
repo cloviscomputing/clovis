@@ -51,8 +51,7 @@ Trust and security materials are published in [SECURITY.md](SECURITY.md),
 [docs/trust.md](docs/trust.md). The security model is documented in
 [docs/security-model.md](docs/security-model.md). These documents cover the
 private vulnerability channel, release provenance, signed-tag expectations,
-package verification commands, known limitations, and the deployable
-`security.txt` source.
+package verification commands, and known limitations.
 
 ## What You Can Ask Clovis
 
