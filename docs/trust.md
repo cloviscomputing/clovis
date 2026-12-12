@@ -7,30 +7,24 @@ Clovis on financial data.
 
 - npm package: <https://www.npmjs.com/package/clovis>
 - Source repository: <https://github.com/cloviscomputing/clovis>
-- Website: <https://cloviscomputing.com/>
 - Security policy: <https://github.com/cloviscomputing/clovis/security/policy>
 - Release runbook: [../RELEASING.md](../RELEASING.md)
 - Security model: [security-model.md](security-model.md)
 - Support policy: [../SUPPORT.md](../SUPPORT.md)
 
-The package metadata points npm users back to the Clovis Computing website,
-GitHub repository, issue tracker, support contact, license, and release
-artifacts.
+The package metadata points npm users to the GitHub repository, issue tracker,
+support contact, license, and release artifacts.
 
-The GitHub organization verifies control of `cloviscomputing.com`, so the npm
-package, GitHub repository, website, support mailbox, and security mailbox all
-resolve back to the same domain owner.
+The GitHub organization has verified control of `cloviscomputing.com`, the
+email domain for the support mailbox (<support@cloviscomputing.com>) and the
+security mailbox (<security@cloviscomputing.com>).
 
 ## Security Contact
 
-Security reports should use GitHub private vulnerability reporting or
-<security@cloviscomputing.com>. The source copy of the web `security.txt` file
-lives at [../.well-known/security.txt](../.well-known/security.txt) and should
-be deployed verbatim to:
-
-```text
-https://cloviscomputing.com/.well-known/security.txt
-```
+Report vulnerabilities through
+[GitHub private vulnerability reporting](https://github.com/cloviscomputing/clovis/security/advisories/new)
+or email <security@cloviscomputing.com>. See [../SECURITY.md](../SECURITY.md)
+for the reporting policy.
 
 The support and security mailboxes authenticate with SPF, DKIM, and DMARC.
 DMARC starts in monitor mode so delivery can be observed before enforcement is
