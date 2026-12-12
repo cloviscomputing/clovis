@@ -43,9 +43,18 @@ function allowedPackedFile(file) {
     (file.startsWith("dist/") && (file.endsWith(".js") || file.endsWith(".d.ts") || file.endsWith(".js.map")));
 }
 
+function parsePackedManifest(output) {
+  const parsed = JSON.parse(output);
+  if (Array.isArray(parsed)) return parsed[0];
+  if (parsed && typeof parsed === "object") {
+    return "files" in parsed ? parsed : Object.values(parsed)[0];
+  }
+  fail("Unexpected npm pack --json output");
+}
+
 function scanPackedPackage() {
   const output = run("npm", ["pack", "--dry-run", "--json"], true);
-  const [packed] = JSON.parse(output);
+  const packed = parsePackedManifest(output);
   const files = packed.files.map((file) => file.path);
   const unexpected = files.filter((file) => !allowedPackedFile(file));
   if (unexpected.length) fail(`Unexpected files in packed package:\n${unexpected.join("\n")}`);

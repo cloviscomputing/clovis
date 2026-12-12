@@ -55,7 +55,12 @@ describe("release smoke", () => {
     const dir = tempDir("clovis-pack-smoke-");
     const packageVersion = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf8")).version as string;
     const packOut = execFileSync("npm", ["pack", "--pack-destination", dir, "--json"], { cwd: process.cwd(), encoding: "utf8", timeout: 60_000 });
-    const packed = JSON.parse(packOut)[0] as { filename: string };
+    const parsedPack = JSON.parse(packOut) as unknown;
+    const packed = (
+      Array.isArray(parsedPack)
+        ? parsedPack[0]
+        : (parsedPack && typeof parsedPack === "object" && "filename" in parsedPack ? parsedPack : Object.values(parsedPack as Record<string, unknown>)[0])
+    ) as { filename: string };
     const tarball = join(dir, packed.filename);
     const project = join(dir, "consumer");
     writeFileSync(join(dir, "package.json"), "{\"type\":\"module\"}\n", "utf8");
